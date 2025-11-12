@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат - {{ user.username }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-username="{{ user.username }}">
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>💬 Общий чат</h2>
+            <div class="user-info">
+                <span>Вы: <strong>{{ user.username }}</strong></span>
+                <button onclick="logout()" class="logout-btn">Выйти</button>
+            </div>
+        </div>
+        
+        <div class="chat-layout">
+            <!-- Боковая панель с пользователями -->
+            <div class="sidebar">
+                <div class="online-users">
+                    <h3>👥 Онлайн в чате</h3>
+                    <div id="onlineUsersList">
+                        {% for user in online_users %}
+                        <div class="online-user">{{ user }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Основная область чата -->
+            <div class="chat-main">
+                <div class="chat-messages" id="chatMessages">
+                    {% for message in messages %}
+                    <div class="message {% if message.user_id == user.id %}own-message{% else %}other-message{% endif %}">
+                        <div class="message-header">
+                            <strong class="username">{{ message.username }}</strong>
+                            <span class="message-time">{{ message.created_at.strftime('%H:%M') }}</span>
+                        </div>
+                        <div class="message-content">{{ message.content }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="typing-indicator" id="typingIndicator"></div>
+
+                <div class="chat-input-container">
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="Введите сообщение..." maxlength="500">
+                        <button onclick="sendMessage()" class="send-btn">Отправить</button>
+                    </div>
+                    <div class="chat-actions">
+                        <button onclick="clearChat()" class="action-btn">Очистить чат</button>
+                        <span class="user-count">Онлайн: <span id="onlineCount">{{ online_users|length }}</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const currentUser = "{{ user.username }}";
+    </script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
